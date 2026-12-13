@@ -20,8 +20,16 @@ const PROFILE = {
   // Estatísticas de visitas (GoatCounter): coloque o código da sua conta, ex.: "salomaopena". Vazio = desligado.
   goatcounter: "salomao",
   lattes: "http://lattes.cnpq.br/6155727022327649",
-  // TODO: IDs de vídeos do YouTube para mostrar (ex.: "dQw4w9WgXcQ"). Vazio = só botão do canal.
-  youtubeVideos: [],
+  // Vídeos do YouTube em destaque. O "id" é o código no fim do link (youtube.com/watch?v=ID).
+  // Para trocar: copie o ID do vídeo, o título e a data de publicação. Vazio = só o botão do canal.
+  youtubeVideos: [
+    { id: "n8JMpc3S1as", title: "Por que treinar IA sem internet?", date: "2026-10-27" },
+    { id: "h1Xoj5KGB0I", title: "Aula 03.6 · Chave primária, chave estrangeira e integridade referencial", date: "2026-12-12" },
+    { id: "XX-NLy-Fjy8", title: "Aula 03.5 · Projeto Biblioteca: construindo o DER completo no brModelo", date: "2026-12-09" },
+    { id: "IaSAjD6Y8Og", title: "Aula 03.4 · Ferramentas de modelagem na prática", date: "2026-10-19" },
+    { id: "uOAYLi--3dY", title: "Aula 03.2 · Cardinalidade e grau de relacionamento 1:1, 1:N, N:M", date: "2026-10-14" },
+    { id: "fZovYQRosrI", title: "Aula 03.1 · Notação de Chen vs Crow's Foot: qual usar e por quê?", date: "2026-10-14" },
+  ],
 };
 
 /* Textos fixos da interface */
@@ -69,6 +77,7 @@ const I18N = {
     "yt.text":
       "Aulas e tutoriais sobre programação, desenvolvimento web, Python e segurança, em português.",
     "yt.cta": "Visitar o canal",
+    "yt.play": "Ver vídeo",
     "contact.kicker": "Contacto",
     "contact.title": "Vamos construir algo juntos?",
     "contact.text":
@@ -124,6 +133,7 @@ const I18N = {
     "yt.text":
       "Lessons and tutorials on programming, web development, Python and security, in Portuguese.",
     "yt.cta": "Visit the channel",
+    "yt.play": "Play video",
     "contact.kicker": "Contact",
     "contact.title": "Shall we build something together?",
     "contact.text":

@@ -71,12 +71,30 @@
     $("#year").textContent = new Date().getFullYear();
   }
 
+  // Vídeos leves: mostra a miniatura e só carrega o leitor do YouTube quando se clica
   function renderVideos() {
+    const fmt = new Intl.DateTimeFormat(lang === "pt" ? "pt-PT" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
     $("#ytVideos").innerHTML = (PROFILE.youtubeVideos || [])
-      .slice(0, 3)
-      .map((id) => `<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`)
+      .map((v) => (typeof v === "string" ? { id: v } : v))
+      .map((v) => `<article class="video reveal">
+        <button class="video__media" type="button" data-yt="${esc(v.id)}" aria-label="${esc(t("yt.play"))}: ${esc(v.title || "")}">
+          <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+          <span class="video__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </button>
+        ${v.title ? `<div class="video__body"><h3>${esc(v.title)}</h3>${v.date ? `<time datetime="${esc(v.date)}">${fmt.format(new Date(v.date + "T12:00:00"))}</time>` : ""}</div>` : ""}
+      </article>`)
       .join("");
   }
+  $("#ytVideos").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-yt]");
+    if (!b) return;
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0`;
+    f.title = b.getAttribute("aria-label");
+    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+  });
 
   /* ---------- Secções dependentes do idioma ---------- */
   function renderHighlights() {
@@ -280,6 +298,7 @@
     renderEducation();
     renderCerts();
     renderRepos();
+    renderVideos();
     restartTyping();
     observeReveals();
   }
@@ -414,7 +433,6 @@
 
   /* ---------- Init ---------- */
   renderSocials();
-  renderVideos();
   setupAnalytics();
   setupNav();
   setupDots();
