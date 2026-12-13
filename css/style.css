@@ -173,10 +173,6 @@ button { font: inherit; color: inherit; }
 .about__text p { color: var(--muted); font-size: 1.06rem; max-width: 62ch; }
 .about__open { color: var(--ink) !important; font-weight: 600; border-left: 3px solid var(--accent); padding-left: 1rem; }
 
-.skills { margin-top: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
-.skill { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
-.skill h3 { font-size: 1rem; color: var(--ink); padding-top: .2rem; }
-.skill p { margin: 0; color: var(--muted); }
 
 /* ---------- Projetos ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -277,7 +273,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 1000px) {
   .highlights__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .skills, .split, .gh__list { grid-template-columns: minmax(0, 1fr); }
+  .split, .gh__list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
   .nav__toggle { display: flex; }
@@ -301,7 +297,7 @@ button { font: inherit; color: inherit; }
   .highlights li:first-child { grid-column: 1 / -1; }
   .projects { grid-template-columns: minmax(0, 1fr); }
   .project--feature, .project--wide { grid-column: auto; }
-  .skill, .row, .rows--compact .row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .row, .rows--compact .row { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
   .row--hl { margin-inline: -.5rem; padding-inline: .5rem; }
   .footer__inner { flex-direction: column; }
 }
@@ -481,3 +477,37 @@ html[lang="en"] .project--feature .project__cat::after { content: " · featured"
   .ring, .ring::before { animation: none; }
   .project.is-entering { animation: none; }
 }
+
+/* =========================================================
+   Competências: cartões com ícones (como na primeira versão)
+   ========================================================= */
+.skills-wrap { margin-top: clamp(4rem, 8vw, 6rem); }
+.skills-wrap h2 { margin-bottom: 2rem; }
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.skill-card {
+  --mx: 50%; --my: 0%;
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 1.6rem; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line);
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
+}
+.skill-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx) var(--my), color-mix(in srgb, var(--accent) 12%, transparent), transparent 45%);
+  opacity: 0; transition: opacity .4s var(--ease);
+}
+.skill-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--primary) 60%, transparent); box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .55); }
+.skill-card:hover::before { opacity: 1; }
+.skill-card h3 { font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .6rem; }
+.skill-card h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--grad); flex: none; }
+.stack { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.stack li {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .35rem .75rem; border-radius: 8px; font-size: .85rem; color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 5%, var(--surface)); border: 1px solid var(--line);
+  transition: border-color .3s var(--ease), transform .3s var(--ease);
+}
+.stack li:hover { border-color: var(--primary); transform: translateY(-2px); }
+.stack i { font-size: 1rem; color: var(--primary); }
+@media (max-width: 1000px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .skills { grid-template-columns: minmax(0, 1fr); } }
+@media (hover: none) { .skill-card:hover, .stack li:hover { transform: none; } }

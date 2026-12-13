@@ -89,7 +89,12 @@
 
   function renderSkills() {
     $("#skillsGrid").innerHTML = SKILLS.map(
-      (g) => `<div class="skill reveal"><h3>${esc(tr(g.title))}</h3><p>${g.items.map((i) => esc(tr(i.name))).join(" · ")}</p></div>`
+      (g) => `<article class="skill-card reveal">
+        <h3>${esc(tr(g.title))}</h3>
+        <ul class="stack">${g.items
+          .map((i) => `<li>${i.icon ? `<i class="${esc(i.icon)}" aria-hidden="true"></i>` : ""}${esc(tr(i.name))}</li>`)
+          .join("")}</ul>
+      </article>`
     ).join("");
   }
 
@@ -141,14 +146,13 @@
 
   // Luz que segue o rato dentro do cartão
   function setupSpotlight() {
-    const grid = $("#projectsGrid");
-    grid.addEventListener("pointermove", (e) => {
-      const card = e.target.closest(".project");
+    ["#projectsGrid", "#skillsGrid"].forEach((sel) => $(sel).addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".project, .skill-card");
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty("--mx", e.clientX - r.left + "px");
       card.style.setProperty("--my", e.clientY - r.top + "px");
-    }, { passive: true });
+    }, { passive: true }));
   }
 
   // Evita um buraco na última linha: o último cartão ocupa o espaço que sobra

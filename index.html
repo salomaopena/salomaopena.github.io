@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <link rel="preload" as="image" href="assets/img/headshot.webp" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
 
@@ -60,11 +61,11 @@
     <div class="wrap nav__inner">
       <a href="#top" class="nav__logo" aria-label="Salomão Pena"><span class="mono">&lt;</span>SP<span class="mono">/&gt;</span></a>
       <nav class="nav__menu" id="navMenu" aria-label="Main">
-        <a href="#about"><small>01</small>// <span data-i18n="nav.about">Sobre</span></a>
-        <a href="#projects"><small>02</small>// <span data-i18n="nav.projects">Projetos</span></a>
-        <a href="#research"><small>03</small>// <span data-i18n="nav.research">Investigação</span></a>
-        <a href="#experience"><small>04</small>// <span data-i18n="nav.experience">Experiência</span></a>
-        <a href="#contact"><small>05</small>// <span data-i18n="nav.contact">Contacto</span></a>
+        <a href="#about"><small>01</small><span data-i18n="nav.about">Sobre</span></a>
+        <a href="#projects"><small>02</small><span data-i18n="nav.projects">Projetos</span></a>
+        <a href="#research"><small>03</small><span data-i18n="nav.research">Investigação</span></a>
+        <a href="#experience"><small>04</small><span data-i18n="nav.experience">Experiência</span></a>
+        <a href="#contact"><small>05</small><span data-i18n="nav.contact">Contacto</span></a>
       </nav>
       <div class="nav__actions">
         <button class="icon-btn lang-btn" id="langBtn" type="button" data-i18n-aria="lang.toggle"><span id="langLabel">EN</span></button>
@@ -132,7 +133,11 @@
           <p class="about__open" data-i18n="about.open"></p>
         </div>
       </div>
-      <div class="wrap skills" id="skillsGrid"></div>
+      <div class="wrap skills-wrap">
+        <p class="kicker" data-i18n="skills.kicker">Stack</p>
+        <h2 data-i18n="skills.title">Competências técnicas</h2>
+        <div class="skills" id="skillsGrid"></div>
+      </div>
     </section>
 
     <!-- PROJETOS -->
