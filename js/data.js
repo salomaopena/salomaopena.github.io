@@ -38,7 +38,7 @@ const I18N = {
       "Desenvolvo aplicações web seguras e escaláveis, investigo IA aplicada à cibersegurança e ensino tecnologia a mais de mil alunos.",
     "hero.ctaProjects": "Ver projetos",
     "hero.ctaContact": "Fale comigo",
-    "hero.location": "Uberlândia, Brasil",
+    "hero.location": "Uberlândia, Brasil · Lubango, Angola",
     "about.kicker": "Sobre mim",
     "about.title": "Transformar conhecimento técnico em impacto real",
     "about.p1":
@@ -46,9 +46,6 @@ const I18N = {
     "about.p2":
       "Construo plataformas de e-learning, sistemas institucionais e APIs com foco em segurança (RBAC, JWT, OAuth2). Investigo inteligência artificial aplicada à cibersegurança, com um sistema de deteção de intrusão registado no INPI, e oriento projetos académicos.",
     "about.open": "Aberto a parcerias, projetos inovadores, mentoria e palestras.",
-    "stats.years": "anos a desenvolver software",
-    "stats.students": "alunos em cursos tech",
-    "stats.pubs": "publicações científicas",
     "skills.kicker": "Stack",
     "skills.title": "Competências técnicas",
     "projects.kicker": "Portfólio",
@@ -96,7 +93,7 @@ const I18N = {
       "I build secure, scalable web applications, research AI for cybersecurity, and teach technology to more than a thousand students.",
     "hero.ctaProjects": "View projects",
     "hero.ctaContact": "Get in touch",
-    "hero.location": "Uberlândia, Brazil",
+    "hero.location": "Uberlândia, Brazil · Lubango, Angola",
     "about.kicker": "About me",
     "about.title": "Turning technical knowledge into real-world impact",
     "about.p1":
@@ -104,9 +101,6 @@ const I18N = {
     "about.p2":
       "I build e-learning platforms, institutional systems and APIs with a focus on security (RBAC, JWT, OAuth2). My research applies artificial intelligence to cybersecurity, including an intrusion detection system registered with INPI (Brazil), and I supervise academic projects.",
     "about.open": "Open to partnerships, innovative projects, mentoring and talks.",
-    "stats.years": "years building software",
-    "stats.students": "students in tech courses",
-    "stats.pubs": "scientific publications",
     "skills.kicker": "Stack",
     "skills.title": "Technical skills",
     "projects.kicker": "Portfolio",
@@ -150,10 +144,13 @@ const ROLES = {
   en: ["Full-Stack Developer", "PhD Candidate in Computer Science", "Cybersecurity & AI Researcher", "University Lecturer"],
 };
 
-const STATS = [
-  { value: 8, suffix: "+", key: "stats.years" },
-  { value: 1000, suffix: "+", key: "stats.students", display: "1k" },
-  { value: 6, suffix: "", key: "stats.pubs" },
+/* Faixa de destaques logo abaixo do hero */
+const HIGHLIGHTS = [
+  { big: "PhD", label: { pt: "Doutorando em Ciência da Computação · UFU", en: "PhD candidate in Computer Science · UFU" } },
+  { big: "INPI", label: { pt: "Software SAC-LSTM IDS registado em 2025", en: "SAC-LSTM IDS software registered in 2025" } },
+  { big: "6", label: { pt: "publicações científicas", en: "scientific publications" } },
+  { big: "8+", label: { pt: "anos a desenvolver software", en: "years building software" } },
+  { big: "1k+", label: { pt: "alunos em cursos de programação", en: "students in programming courses" } },
 ];
 
 /* Competências. icon = classe Devicon (https://devicon.dev) ou null */

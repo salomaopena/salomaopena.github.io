@@ -27,8 +27,6 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.5-.3z"/></svg>',
     email:
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.4 0L12 10.8 19.6 5H4.4zM20 7.1l-7.4 5.6a1 1 0 0 1-1.2 0L4 7.1V19h16V7.1z"/></svg>',
-    folder:
-      '<svg class="project__folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M9 13l-2 2 2 2M15 13l2 2-2 2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3zM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>',
     star: '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>',
   };
@@ -38,7 +36,7 @@
     "Jupyter Notebook": "#DA5B0B", HTML: "#E34C26", Blade: "#F7523F", TypeScript: "#3178C6", CSS: "#563D7C",
   };
 
-  /* ---------- Render estático (não depende do idioma) ---------- */
+  /* ---------- Contactos e links fixos ---------- */
   function renderSocials() {
     const s = PROFILE.socials;
     const links = [
@@ -55,13 +53,13 @@
     $$("[data-socials]").forEach((el) => (el.innerHTML = html));
 
     $("#ytLink").href = s.youtube;
-    const emailBtn = $("#emailBtn");
     if (PROFILE.email) {
-      emailBtn.href = "mailto:" + PROFILE.email;
-      emailBtn.hidden = false;
+      const b = $("#emailBtn");
+      b.href = "mailto:" + PROFILE.email;
+      b.hidden = false;
     }
-    const wa = $("#waBtn");
     if (PROFILE.whatsapp) {
+      const wa = $("#waBtn");
       wa.href = "https://wa.me/" + PROFILE.whatsapp.replace(/\D/g, "");
       wa.hidden = false;
       if (!PROFILE.email) wa.classList.replace("btn--ghost", "btn--primary");
@@ -73,28 +71,20 @@
   }
 
   function renderVideos() {
-    const box = $("#ytVideos");
-    box.innerHTML = (PROFILE.youtubeVideos || [])
+    $("#ytVideos").innerHTML = (PROFILE.youtubeVideos || [])
       .slice(0, 3)
       .map((id) => `<iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}" title="YouTube video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`)
       .join("");
   }
 
-  /* ---------- Render dependente do idioma ---------- */
-  function renderStats() {
-    $("#stats").innerHTML = STATS.map(
-      (s) => `<div class="stat"><div class="stat__value grad" data-count="${s.value}" data-suffix="${esc(s.suffix)}">${formatNum(s.value)}${esc(s.suffix)}</div><div class="stat__label">${esc(t(s.key))}</div></div>`
-    ).join("");
+  /* ---------- Secções dependentes do idioma ---------- */
+  function renderHighlights() {
+    $("#highlights").innerHTML = HIGHLIGHTS.map((h) => `<li><b>${esc(h.big)}</b><span>${esc(tr(h.label))}</span></li>`).join("");
   }
 
   function renderSkills() {
     $("#skillsGrid").innerHTML = SKILLS.map(
-      (g) => `<article class="skill-card reveal">
-        <h3>${esc(tr(g.title))}</h3>
-        <ul class="tags">${g.items
-          .map((i) => `<li class="tag">${i.icon ? `<i class="${esc(i.icon)}" aria-hidden="true"></i>` : ""}${esc(tr(i.name))}</li>`)
-          .join("")}</ul>
-      </article>`
+      (g) => `<div class="skill"><h3>${esc(tr(g.title))}</h3><p>${g.items.map((i) => esc(tr(i.name))).join(" · ")}</p></div>`
     ).join("");
   }
 
@@ -108,16 +98,17 @@
 
   function renderProjects() {
     const gh = "https://github.com/" + PROFILE.githubUser + "/";
-    $("#projectsGrid").innerHTML = PROJECTS.map((p) => {
+    $("#projectsGrid").innerHTML = PROJECTS.map((p, i) => {
       const name = tr(p.name), link = p.url || gh + p.repo;
-      return `<article class="project reveal" data-cat="${esc(p.category)}">
-        <div class="project__top">${ICONS.folder}<span class="project__cat">${esc(tr(CATEGORIES[p.category]))}</span></div>
+      const label = t(p.url ? "projects.visit" : "projects.code");
+      return `<article class="project${i === 0 ? " project--feature" : ""}" data-cat="${esc(p.category)}">
+        <p class="project__cat">${esc(tr(CATEGORIES[p.category]))}</p>
         <h3>${esc(name)}</h3>
-        <p>${esc(tr(p.desc))}</p>
-        ${p.extra ? `<div class="project__extra">+ ${p.extra.map((r) => `<a href="${gh}${esc(r)}" target="_blank" rel="noopener" style="position:relative;z-index:1">${esc(r)}</a>`).join(" · ")}</div>` : ""}
+        <p class="project__desc">${esc(tr(p.desc))}</p>
+        ${p.extra ? `<p class="project__extra">+ ${p.extra.map((r) => `<a href="${gh}${esc(r)}" target="_blank" rel="noopener">${esc(r)}</a>`).join(" · ")}</p>` : ""}
         <div class="project__foot">
-          <ul class="tags">${p.tags.map((x) => `<li class="tag tag--sm">${esc(tr(x))}</li>`).join("")}</ul>
-          <a class="project__link" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${esc(name)} — ${esc(t(p.url ? "projects.visit" : "projects.code"))}">${p.url ? ICONS.external : ICONS.github}${esc(t(p.url ? "projects.visit" : "projects.code"))}</a>
+          <ul class="tags">${p.tags.map((x) => `<li class="tag">${esc(tr(x))}</li>`).join("")}</ul>
+          <a class="project__link" href="${esc(link)}" target="_blank" rel="noopener" aria-label="${esc(name)}: ${esc(label)}">${p.url ? ICONS.external : ICONS.github}${esc(label)}</a>
         </div>
       </article>`;
     }).join("");
@@ -125,60 +116,67 @@
   }
 
   function applyFilter() {
-    $$(".project").forEach((el) => el.classList.toggle("is-hidden", activeFilter !== "all" && el.dataset.cat !== activeFilter));
+    const all = $$(".project");
+    all.forEach((el) => {
+      el.classList.toggle("is-hidden", activeFilter !== "all" && el.dataset.cat !== activeFilter);
+      el.classList.toggle("project--feature", activeFilter === "all" && el === all[0]);
+    });
+    fillGrid();
+  }
+
+  // Evita um buraco na última linha: o último cartão ocupa o espaço que sobra
+  function fillGrid() {
+    const grid = $("#projectsGrid");
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const shown = $$(".project:not(.is-hidden)", grid);
+    shown.forEach((el) => el.classList.remove("project--wide"));
+    if (cols < 2 || !shown.length) return;
+    const cells = shown.reduce((n, el) => n + (el.classList.contains("project--feature") ? 2 : 1), 0);
+    if (cells % cols === cols - 1) shown[shown.length - 1].classList.add("project--wide");
   }
 
   function renderPubs() {
-    $("#pubsList").innerHTML = PUBLICATIONS.map((p) => {
+    $("#pubsList").innerHTML = PUBLICATIONS.map((p, i) => {
       const title = esc(tr(p.title));
-      return `<article class="pub reveal">
-        <div class="pub__year">${p.year ? esc(p.year) : "—"}</div>
+      return `<li class="row${i === 0 ? " row--hl" : ""}">
+        <span class="row__when">${p.year ? esc(p.year) : ""}</span>
         <div>
-          <span class="pub__type">${esc(tr(p.type))}</span>
+          <p class="row__type">${esc(tr(p.type))}</p>
           <h3>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${title}</a>` : title}</h3>
-          <p class="pub__venue">${esc(tr(p.venue))}</p>
+          <p>${esc(tr(p.venue))}</p>
         </div>
-      </article>`;
+      </li>`;
     }).join("");
   }
 
   function renderTimeline() {
     $("#timeline").innerHTML = EXPERIENCE.map(
-      (e) => `<li class="tl reveal"><div class="tl__card">
-        <span class="tl__period">${esc(tr(e.period))}</span>
-        <h3>${esc(tr(e.role))}</h3>
-        <p class="tl__org">${esc(tr(e.org))}</p>
-        <p>${esc(tr(e.desc))}</p>
-      </div></li>`
+      (e) => `<li class="row">
+        <span class="row__when">${esc(tr(e.period))}</span>
+        <div>
+          <h3>${esc(tr(e.role))}</h3>
+          <p class="row__org">${esc(tr(e.org))}</p>
+          <p>${esc(tr(e.desc))}</p>
+        </div>
+      </li>`
     ).join("");
   }
 
   function renderEducation() {
     $("#eduList").innerHTML = EDUCATION.map(
-      (e) => `<article class="edu__item reveal">
-        <span class="tl__period">${esc(tr(e.period))}</span>
-        <h4>${esc(tr(e.degree))}</h4>
-        <p>${esc(tr(e.org))}</p>
-        ${e.note ? `<p class="edu__note mono">${esc(tr(e.note))}</p>` : ""}
-      </article>`
+      (e) => `<li class="row">
+        <span class="row__when">${esc(tr(e.period))}</span>
+        <div>
+          <h3>${esc(tr(e.degree))}</h3>
+          <p>${esc(tr(e.org))}</p>
+          ${e.note ? `<p class="note">${esc(tr(e.note))}</p>` : ""}
+        </div>
+      </li>`
     ).join("");
   }
 
   function renderCerts() {
-    $("#certList").innerHTML = CERTIFICATIONS.map(
-      (c) => `<li class="cert${c.highlight ? " cert--hl" : ""}">${c.highlight ? "★ " : ""}${esc(tr(c.name))}</li>`
-    ).join("");
-  }
-
-  /* ---------- Estatísticas de visitas (GoatCounter, sem cookies) ---------- */
-  function setupAnalytics() {
-    const code = (PROFILE.goatcounter || "").trim();
-    if (!code || location.hostname === "localhost" || location.protocol === "file:") return;
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = "https://gc.zgo.at/count.js";
-    s.dataset.goatcounter = `https://${encodeURIComponent(code)}.goatcounter.com/count`;
-    document.body.appendChild(s);
+    $("#certList").innerHTML = CERTIFICATIONS.map((c) => `<li class="cert${c.highlight ? " cert--hl" : ""}">${esc(tr(c.name))}</li>`).join("");
   }
 
   /* ---------- GitHub API ---------- */
@@ -225,10 +223,10 @@
         const url = r.html_url || `https://github.com/${PROFILE.githubUser}/${r.name}`;
         return `<li class="gh__item"><a href="${esc(url)}" target="_blank" rel="noopener">
           <span class="gh__name">${esc(r.name)}</span>
+          <span class="gh__stars">${ICONS.star} ${Number(r.stargazers_count) || 0}</span>
           ${r.description ? `<span class="gh__desc">${esc(r.description)}</span>` : ""}
           <span class="gh__meta">
             ${r.language ? `<span class="gh__lang" style="--lang:${LANG_COLORS[r.language] || "var(--primary)"}">${esc(r.language)}</span>` : ""}
-            <span>${ICONS.star} ${r.stargazers_count}</span>
             ${r.pushed_at ? `<span>${esc(t("gh.updated"))} ${fmt.format(new Date(r.pushed_at))}</span>` : ""}
           </span>
         </a></li>`;
@@ -242,8 +240,7 @@
     $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
     $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
     $("#langLabel").textContent = lang === "pt" ? "EN" : "PT";
-
-    renderStats();
+    renderHighlights();
     renderSkills();
     renderFilters();
     renderProjects();
@@ -252,7 +249,6 @@
     renderEducation();
     renderCerts();
     renderRepos();
-    observeReveals();
     restartTyping();
   }
 
@@ -263,7 +259,7 @@
     const el = $("#typed");
     const roles = ROLES[lang];
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.textContent = roles.join(" · ");
+      el.textContent = roles[0];
       return;
     }
     let r = 0, i = 0, deleting = false;
@@ -271,50 +267,23 @@
       const word = roles[r];
       i += deleting ? -1 : 1;
       el.textContent = word.slice(0, i);
-      let delay = deleting ? 40 : 80;
-      if (!deleting && i === word.length) { deleting = true; delay = 1800; }
+      let delay = deleting ? 35 : 70;
+      if (!deleting && i === word.length) { deleting = true; delay = 2000; }
       else if (deleting && i === 0) { deleting = false; r = (r + 1) % roles.length; delay = 300; }
       typingTimer = setTimeout(tick, delay);
     };
     tick();
   }
 
-  /* ---------- Contadores ---------- */
-  function formatNum(n) {
-    return n >= 1000 ? Math.round(n / 100) / 10 + "k" : String(n);
-  }
-  function animateCount(el) {
-    const target = +el.dataset.count, suffix = el.dataset.suffix || "";
-    const start = performance.now(), dur = 1400;
-    const step = (now) => {
-      const p = Math.min((now - start) / dur, 1);
-      const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
-      el.textContent = formatNum(v) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
-  /* ---------- Scroll reveal ---------- */
-  const io = "IntersectionObserver" in window
-    ? new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          e.target.classList.add("is-visible");
-          $$("[data-count]", e.target).forEach((c) => {
-            if (!c.dataset.done) { c.dataset.done = 1; animateCount(c); }
-          });
-          io.unobserve(e.target);
-        });
-      }, { threshold: 0.12 })
-    : null;
-
-  function observeReveals() {
-    $$(".reveal:not(.is-visible)").forEach((el, idx) => {
-      if (!io) return el.classList.add("is-visible");
-      el.style.transitionDelay = (idx % 3) * 80 + "ms";
-      io.observe(el);
-    });
+  /* ---------- Estatísticas de visitas (GoatCounter, sem cookies) ---------- */
+  function setupAnalytics() {
+    const code = (PROFILE.goatcounter || "").trim();
+    if (!code || location.hostname === "localhost" || location.hostname === "127.0.0.1" || location.protocol === "file:") return;
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://gc.zgo.at/count.js";
+    s.dataset.goatcounter = `https://${encodeURIComponent(code)}.goatcounter.com/count`;
+    document.body.appendChild(s);
   }
 
   /* ---------- Navbar ---------- */
@@ -338,7 +307,6 @@
     $$("a", menu).forEach((a) => a.addEventListener("click", close));
     addEventListener("keydown", (e) => e.key === "Escape" && close());
 
-    // Link ativo conforme a secção visível
     const links = $$("a", menu);
     const spy = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
@@ -361,8 +329,8 @@
 
   /* ---------- Init ---------- */
   renderSocials();
-  setupAnalytics();
   renderVideos();
+  setupAnalytics();
   setupNav();
   setupTheme();
 
@@ -383,6 +351,8 @@
     });
     applyFilter();
   });
+
+  addEventListener("resize", fillGrid, { passive: true });
 
   applyLang();
   loadRepos().then((list) => { ghRepos = list; renderRepos(); });
