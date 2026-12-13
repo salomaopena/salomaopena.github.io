@@ -376,13 +376,19 @@
       menu.classList.remove("is-open");
       nav.classList.remove("menu-open");
       btn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("menu-lock");
     };
     btn.addEventListener("click", () => {
       const open = !menu.classList.contains("is-open");
       menu.classList.toggle("is-open", open);
       nav.classList.toggle("menu-open", open);
       btn.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle("menu-lock", open);
     });
+    // tocar no fundo do painel (fora dos links) também fecha
+    menu.addEventListener("click", (e) => { if (e.target === menu) close(); });
+    // se o ecrã passar para desktop com o menu aberto, fecha
+    matchMedia("(min-width: 861px)").addEventListener("change", (m) => m.matches && close());
     $$("a", menu).forEach((a) => a.addEventListener("click", close));
     addEventListener("keydown", (e) => e.key === "Escape" && close());
 

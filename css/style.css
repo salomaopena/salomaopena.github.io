@@ -97,7 +97,9 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Navbar ---------- */
 .nav { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--nav-h); display: flex; align-items: center; transition: background-color .3s, border-color .3s; border-bottom: 1px solid transparent; }
-.nav.is-scrolled { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom-color: var(--line); }
+.nav::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.nav.is-scrolled::before, .nav.menu-open::before { opacity: 1; }
+.nav.is-scrolled { border-bottom-color: var(--line); }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .nav__logo { font-family: var(--head); font-weight: 700; font-size: 1.3rem; color: var(--ink); letter-spacing: .02em; }
 .nav__logo .mono { color: var(--primary); font-weight: 400; }
@@ -107,11 +109,16 @@ button { font: inherit; color: inherit; }
 .nav__menu a:hover, .nav__menu a.is-active { color: var(--ink); }
 .nav__menu a.is-active { color: var(--primary); }
 .nav__actions { display: flex; gap: .5rem; }
-.nav__toggle { display: none; flex-direction: column; gap: 4px; }
-.nav__toggle span { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .25s, opacity .25s; }
-.nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
-.nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.nav__toggle { display: none; flex-direction: column; align-items: flex-end; justify-content: center; gap: 5px; padding: 0 12px; }
+.nav__toggle span { display: block; width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .35s cubic-bezier(.22, .61, .36, 1), opacity .25s, width .35s cubic-bezier(.22, .61, .36, 1); }
+.nav__toggle span:nth-child(2) { width: 14px; background: var(--primary); }
+.nav__toggle span:nth-child(3) { width: 9px; }
+.nav__toggle:hover span { width: 20px; }
+.nav__toggle[aria-expanded="true"] { border-color: var(--primary); color: var(--primary); }
+.nav__toggle[aria-expanded="true"] span { width: 20px; }
+.nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: translateX(8px); }
+.nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -277,15 +284,35 @@ button { font: inherit; color: inherit; }
 }
 @media (max-width: 860px) {
   .nav__toggle { display: flex; }
+  /* Menu móvel: painel de ecrã inteiro com grelha de fundo */
   .nav__menu {
-    position: fixed; top: var(--nav-h); left: 0; right: 0; flex-direction: column; gap: 0;
-    padding: .5rem max(5vw, 16px) 1.5rem; background: var(--bg); border-bottom: 1px solid var(--line);
-    transform: translateY(-120%); transition: transform .3s ease; z-index: -1;
+    position: fixed; top: var(--nav-h); left: 0; right: 0; height: calc(100dvh - var(--nav-h)); z-index: -1;
+    flex-direction: column; justify-content: center; gap: 0; padding: 2rem max(7vw, 24px) 4rem;
+    background:
+      radial-gradient(420px circle at 85% 15%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+      radial-gradient(380px circle at 10% 90%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 60%),
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 40px 40px,
+      var(--bg);
+    opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s;
   }
-  .nav__menu.is-open { transform: none; }
-  .nav__menu a { padding: .9rem 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+  .nav__menu.is-open { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+  .nav__menu a {
+    display: flex; align-items: baseline; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line);
+    font-family: var(--head); font-size: clamp(1.7rem, 8vw, 2.4rem); font-weight: 700; letter-spacing: -.02em;
+    text-transform: none; color: var(--ink);
+    opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s cubic-bezier(.22, .61, .36, 1), color .2s;
+  }
+  .nav__menu a:first-child { border-top: 1px solid var(--line); }
+  .nav__menu.is-open a { opacity: 1; transform: none; }
+  .nav__menu.is-open a:nth-child(2) { transition-delay: .05s; }
+  .nav__menu.is-open a:nth-child(3) { transition-delay: .1s; }
+  .nav__menu.is-open a:nth-child(4) { transition-delay: .15s; }
+  .nav__menu.is-open a:nth-child(5) { transition-delay: .2s; }
+  .nav__menu a::after { content: "→"; margin-left: auto; font-family: var(--mono); font-size: 1rem; color: var(--muted); transition: transform .3s, color .3s; }
+  .nav__menu a:hover::after, .nav__menu a.is-active::after { color: var(--primary); transform: translateX(4px); }
   .nav__menu a.is-active { box-shadow: none; color: var(--primary); }
-  .nav.menu-open { background: var(--bg); }
+  body.menu-lock { overflow: hidden; }
 
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .hero__text { padding: 0 max(5vw, 16px) 3.5rem; margin: -3rem 0 0; }
@@ -365,8 +392,7 @@ button { font: inherit; color: inherit; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 
 @media (max-width: 860px) {
-  .nav__menu a { font-size: 1rem; }
-  .nav__menu small { position: static; margin-right: .5rem; }
+  .nav__menu small { position: static; font-family: var(--mono); font-size: .8rem; font-weight: 400; letter-spacing: 0; }
   .chip--c { display: none; }
   .scroll-hint { display: none; }
 }
@@ -511,3 +537,7 @@ html[lang="en"] .project--feature .project__cat::after { content: " · featured"
 @media (max-width: 1000px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .skills { grid-template-columns: minmax(0, 1fr); } }
 @media (hover: none) { .skill-card:hover, .stack li:hover { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__menu a { transition: none; }
+}
