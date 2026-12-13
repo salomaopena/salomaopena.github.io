@@ -129,6 +129,28 @@
     fillGrid();
   }
 
+  // Anima a entrada dos cartões visíveis depois de filtrar
+  function animateCards() {
+    $$(".project:not(.is-hidden)").forEach((el, i) => {
+      el.classList.remove("is-entering");
+      void el.offsetWidth;
+      el.style.setProperty("--d", i * 60 + "ms");
+      el.classList.add("is-entering", "is-visible");
+    });
+  }
+
+  // Luz que segue o rato dentro do cartão
+  function setupSpotlight() {
+    const grid = $("#projectsGrid");
+    grid.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".project");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", e.clientX - r.left + "px");
+      card.style.setProperty("--my", e.clientY - r.top + "px");
+    }, { passive: true });
+  }
+
   // Evita um buraco na última linha: o último cartão ocupa o espaço que sobra
   function fillGrid() {
     const grid = $("#projectsGrid");
@@ -386,6 +408,7 @@
   setupAnalytics();
   setupNav();
   setupDots();
+  setupSpotlight();
   setupTheme();
 
   $("#langBtn").addEventListener("click", () => {
@@ -404,6 +427,7 @@
       f.setAttribute("aria-selected", on);
     });
     applyFilter();
+    if (!reduced) animateCards();
   });
 
   addEventListener("resize", fillGrid, { passive: true });
