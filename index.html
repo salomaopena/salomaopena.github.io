@@ -18,7 +18,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/portrait.webp" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
 
@@ -58,13 +58,13 @@
 
   <header class="nav" id="nav">
     <div class="wrap nav__inner">
-      <a href="#top" class="nav__logo" aria-label="Salomão Pena">SP</a>
+      <a href="#top" class="nav__logo" aria-label="Salomão Pena"><span class="mono">&lt;</span>SP<span class="mono">/&gt;</span></a>
       <nav class="nav__menu" id="navMenu" aria-label="Main">
-        <a href="#about" data-i18n="nav.about">Sobre</a>
-        <a href="#projects" data-i18n="nav.projects">Projetos</a>
-        <a href="#research" data-i18n="nav.research">Investigação</a>
-        <a href="#experience" data-i18n="nav.experience">Experiência</a>
-        <a href="#contact" data-i18n="nav.contact">Contacto</a>
+        <a href="#about"><small>01</small>// <span data-i18n="nav.about">Sobre</span></a>
+        <a href="#projects"><small>02</small>// <span data-i18n="nav.projects">Projetos</span></a>
+        <a href="#research"><small>03</small>// <span data-i18n="nav.research">Investigação</span></a>
+        <a href="#experience"><small>04</small>// <span data-i18n="nav.experience">Experiência</span></a>
+        <a href="#contact"><small>05</small>// <span data-i18n="nav.contact">Contacto</span></a>
       </nav>
       <div class="nav__actions">
         <button class="icon-btn lang-btn" id="langBtn" type="button" data-i18n-aria="lang.toggle"><span id="langLabel">EN</span></button>
@@ -82,10 +82,12 @@
   <main id="main">
     <!-- HERO: poster com foto -->
     <section class="hero" id="top">
+      <div class="grid-bg" aria-hidden="true"></div>
       <div class="hero__text">
+        <p class="mono hero__hello">&lt;hello world /&gt;</p>
         <p class="hero__greeting" data-i18n="hero.greeting">Olá, eu sou</p>
-        <h1 class="hero__name">Salomão<br>Pena</h1>
-        <p class="hero__role"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+        <h1 class="hero__name">Salomão<br><span class="grad">Pena</span></h1>
+        <p class="hero__role mono"><span class="prompt">$</span> <span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
         <p class="hero__lead" data-i18n="hero.lead"></p>
         <div class="hero__cta">
           <a href="#projects" class="btn btn--primary" data-i18n="hero.ctaProjects">Ver projetos</a>
@@ -99,7 +101,11 @@
           <img src="assets/img/portrait.jpg" alt="Salomão Pena de fato, a sorrir, iluminado por uma luz magenta" width="1100" height="1363" fetchpriority="high">
         </picture>
         <p class="hero__place"><span class="dot"></span><span data-i18n="hero.location">Uberlândia, Brasil · Lubango, Angola</span></p>
+        <div class="chip chip--a mono" aria-hidden="true">{ full-stack }</div>
+        <div class="chip chip--b mono" aria-hidden="true">#cybersecurity</div>
+        <div class="chip chip--c mono" aria-hidden="true">AI · IDS</div>
       </div>
+      <a class="scroll-hint mono" href="#about" aria-hidden="true" tabindex="-1">scroll ↓</a>
     </section>
 
     <!-- DESTAQUES -->
@@ -112,9 +118,10 @@
       <div class="wrap about">
         <picture>
           <source srcset="assets/img/headshot.webp" type="image/webp">
-          <img class="about__photo" src="assets/img/headshot.jpg" alt="Retrato de Salomão Pena a sorrir" width="800" height="800" loading="lazy">
+          <img class="about__photo reveal" src="assets/img/headshot.jpg" alt="Retrato de Salomão Pena a sorrir" width="800" height="800" loading="lazy">
         </picture>
-        <div class="about__text">
+        <div class="about__text reveal">
+          <p class="kicker" data-i18n="about.kicker">Sobre mim</p>
           <h2 data-i18n="about.title"></h2>
           <p data-i18n="about.p1"></p>
           <p data-i18n="about.p2"></p>
@@ -127,8 +134,8 @@
     <!-- PROJETOS -->
     <section class="band band--alt" id="projects">
       <div class="wrap">
-        <div class="head">
-          <h2 data-i18n="projects.title">Projetos em destaque</h2>
+        <div class="head reveal">
+          <div><p class="kicker" data-i18n="projects.kicker">Portfólio</p><h2 data-i18n="projects.title">Projetos em destaque</h2></div>
           <div class="filters" id="filters" role="tablist"></div>
         </div>
         <div class="projects" id="projectsGrid"></div>
@@ -146,8 +153,8 @@
     <!-- INVESTIGAÇÃO -->
     <section class="band" id="research">
       <div class="wrap">
-        <div class="head">
-          <h2 data-i18n="research.title">Investigação & publicações</h2>
+        <div class="head reveal">
+          <div><p class="kicker" data-i18n="research.kicker">Académico</p><h2 data-i18n="research.title">Investigação & publicações</h2></div>
           <div class="profiles">
             <a class="btn btn--ghost btn--sm" id="orcidLink" href="#" target="_blank" rel="noopener">ORCID</a>
             <a class="btn btn--ghost btn--sm" id="lattesLink" href="#" target="_blank" rel="noopener">Lattes</a>
@@ -160,7 +167,7 @@
     <!-- EXPERIÊNCIA & FORMAÇÃO -->
     <section class="band band--alt" id="experience">
       <div class="wrap">
-        <div class="head"><h2 data-i18n="exp.title">Experiência</h2></div>
+        <div class="head reveal"><div><p class="kicker" data-i18n="exp.kicker">Percurso</p><h2 data-i18n="exp.title">Experiência</h2></div></div>
         <ol class="rows" id="timeline"></ol>
 
         <div class="split">
@@ -178,8 +185,9 @@
 
     <!-- YOUTUBE -->
     <section class="band yt" id="youtube">
-      <div class="wrap yt__inner">
+      <div class="wrap yt__inner reveal">
         <div>
+          <p class="kicker kicker--dark" data-i18n="yt.kicker">Conteúdo</p>
           <h2 data-i18n="yt.title"></h2>
           <p data-i18n="yt.text"></p>
         </div>
@@ -190,7 +198,9 @@
 
     <!-- CONTACTO -->
     <section class="band contact" id="contact">
-      <div class="wrap contact__inner">
+      <div class="grid-bg grid-bg--soft" aria-hidden="true"></div>
+      <div class="wrap contact__inner reveal">
+        <p class="kicker" data-i18n="contact.kicker">Contacto</p>
         <h2 data-i18n="contact.title"></h2>
         <p data-i18n="contact.text"></p>
         <div class="contact__actions">
@@ -201,6 +211,8 @@
       </div>
     </section>
   </main>
+
+  <nav class="dots" id="dots" aria-label="Secções"></nav>
 
   <footer class="footer">
     <div class="wrap footer__inner">

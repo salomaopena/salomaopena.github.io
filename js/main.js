@@ -6,6 +6,7 @@
   "use strict";
 
   const root = document.documentElement;
+  root.classList.add("js");
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) =>
@@ -79,12 +80,16 @@
 
   /* ---------- Secções dependentes do idioma ---------- */
   function renderHighlights() {
-    $("#highlights").innerHTML = HIGHLIGHTS.map((h) => `<li><b>${esc(h.big)}</b><span>${esc(tr(h.label))}</span></li>`).join("");
+    $("#highlights").innerHTML = HIGHLIGHTS.map((h) => {
+      const m = /^(\d+)(.*)$/.exec(h.big);
+      const big = m ? `<b data-count="${m[1]}" data-suffix="${esc(m[2])}">${esc(h.big)}</b>` : `<b>${esc(h.big)}</b>`;
+      return `<li class="reveal">${big}<span>${esc(tr(h.label))}</span></li>`;
+    }).join("");
   }
 
   function renderSkills() {
     $("#skillsGrid").innerHTML = SKILLS.map(
-      (g) => `<div class="skill"><h3>${esc(tr(g.title))}</h3><p>${g.items.map((i) => esc(tr(i.name))).join(" · ")}</p></div>`
+      (g) => `<div class="skill reveal"><h3>${esc(tr(g.title))}</h3><p>${g.items.map((i) => esc(tr(i.name))).join(" · ")}</p></div>`
     ).join("");
   }
 
@@ -101,7 +106,7 @@
     $("#projectsGrid").innerHTML = PROJECTS.map((p, i) => {
       const name = tr(p.name), link = p.url || gh + p.repo;
       const label = t(p.url ? "projects.visit" : "projects.code");
-      return `<article class="project${i === 0 ? " project--feature" : ""}" data-cat="${esc(p.category)}">
+      return `<article class="project reveal${i === 0 ? " project--feature" : ""}" data-cat="${esc(p.category)}">
         <p class="project__cat">${esc(tr(CATEGORIES[p.category]))}</p>
         <h3>${esc(name)}</h3>
         <p class="project__desc">${esc(tr(p.desc))}</p>
@@ -138,7 +143,7 @@
   function renderPubs() {
     $("#pubsList").innerHTML = PUBLICATIONS.map((p, i) => {
       const title = esc(tr(p.title));
-      return `<li class="row${i === 0 ? " row--hl" : ""}">
+      return `<li class="row reveal${i === 0 ? " row--hl" : ""}">
         <span class="row__when">${p.year ? esc(p.year) : ""}</span>
         <div>
           <p class="row__type">${esc(tr(p.type))}</p>
@@ -151,7 +156,7 @@
 
   function renderTimeline() {
     $("#timeline").innerHTML = EXPERIENCE.map(
-      (e) => `<li class="row">
+      (e) => `<li class="row reveal">
         <span class="row__when">${esc(tr(e.period))}</span>
         <div>
           <h3>${esc(tr(e.role))}</h3>
@@ -164,7 +169,7 @@
 
   function renderEducation() {
     $("#eduList").innerHTML = EDUCATION.map(
-      (e) => `<li class="row">
+      (e) => `<li class="row reveal">
         <span class="row__when">${esc(tr(e.period))}</span>
         <div>
           <h3>${esc(tr(e.degree))}</h3>
@@ -250,6 +255,7 @@
     renderCerts();
     renderRepos();
     restartTyping();
+    observeReveals();
   }
 
   /* ---------- Efeito de escrita ---------- */
@@ -273,6 +279,53 @@
       typingTimer = setTimeout(tick, delay);
     };
     tick();
+  }
+
+  /* ---------- Contadores e entrada ao fazer scroll ---------- */
+  function animateCount(el) {
+    const target = +el.dataset.count, suffix = el.dataset.suffix || "";
+    const start = performance.now(), dur = 1400;
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = "IntersectionObserver" in window && !reduced
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("is-visible");
+          $$("[data-count]", e.target).forEach((c) => { if (!c.dataset.done) { c.dataset.done = 1; animateCount(c); } });
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.1 })
+    : null;
+
+  function observeReveals() {
+    $$(".reveal:not(.is-visible)").forEach((el, idx) => {
+      if (!io) return el.classList.add("is-visible");
+      el.style.transitionDelay = (idx % 4) * 70 + "ms";
+      io.observe(el);
+    });
+  }
+
+  /* ---------- Indicador lateral de secções ---------- */
+  function setupDots() {
+    const ids = ["top", "about", "projects", "research", "experience", "contact"];
+    const box = $("#dots");
+    box.innerHTML = ids.map((id, i) => `<a href="#${id}" aria-label="${id}">0${i}</a>`).join("");
+    const links = $$("a", box);
+    const spy = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + e.target.id));
+      }),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    ids.forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
   /* ---------- Estatísticas de visitas (GoatCounter, sem cookies) ---------- */
@@ -332,6 +385,7 @@
   renderVideos();
   setupAnalytics();
   setupNav();
+  setupDots();
   setupTheme();
 
   $("#langBtn").addEventListener("click", () => {
