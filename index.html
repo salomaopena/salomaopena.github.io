@@ -193,16 +193,21 @@
     </section>
 
     <!-- YOUTUBE -->
-    <section class="band yt" id="youtube">
-      <div class="wrap yt__inner reveal">
-        <div>
-          <p class="kicker kicker--dark" data-i18n="yt.kicker">Conteúdo</p>
-          <h2 data-i18n="yt.title"></h2>
-          <p data-i18n="yt.text"></p>
+    <section class="band band--alt" id="youtube">
+      <div class="wrap">
+        <div class="yt reveal">
+          <div class="yt__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
+          </div>
+          <div class="yt__text">
+            <p class="kicker" data-i18n="yt.kicker">Conteúdo</p>
+            <h2 data-i18n="yt.title"></h2>
+            <p data-i18n="yt.text"></p>
+          </div>
+          <a class="btn btn--primary" id="ytLink" href="#" target="_blank" rel="noopener" data-i18n="yt.cta">Visitar o canal</a>
         </div>
-        <a class="btn btn--dark" id="ytLink" href="#" target="_blank" rel="noopener" data-i18n="yt.cta">Visitar o canal</a>
+        <div class="yt__videos" id="ytVideos"></div>
       </div>
-      <div class="wrap yt__videos" id="ytVideos"></div>
     </section>
 
     <!-- CONTACTO -->
