@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salomão Pena · Full-Stack Developer & Cybersecurity</title>
+  <meta name="description" content="Salomão Pena: desenvolvedor full-stack, doutorando em Ciência da Computação (UFU), professor no ISCED-Huíla e investigador em cibersegurança e IA.">
+  <meta name="author" content="Salomão Pena">
+  <meta name="theme-color" content="#0B1120">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Salomão Pena · Full-Stack Developer & Cybersecurity">
+  <meta property="og:description" content="Desenvolvedor full-stack, doutorando em Ciência da Computação (UFU), cibersegurança e IA.">
+  <meta property="og:image" content="https://salomaopena.github.io/assets/img/og.jpg">
+  <meta property="og:url" content="https://salomaopena.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    // Aplica tema e idioma antes de pintar (evita "flash")
+    (function () {
+      var t = localStorage.getItem("theme") ||
+        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+      var l = localStorage.getItem("lang") ||
+        ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+      document.documentElement.lang = l;
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Salomão Pena",
+    "jobTitle": "Full-Stack Developer · PhD Candidate in Computer Science",
+    "alternateName": "Salomão Bento Nilo Pena",
+    "url": "https://salomaopena.github.io/",
+    "image": "https://salomaopena.github.io/assets/img/hero.jpg",
+    "sameAs": [
+      "https://github.com/salomaopena",
+      "https://www.linkedin.com/in/salomaopena/",
+      "https://www.youtube.com/@salomaopena",
+      "https://orcid.org/0000-0001-5973-0612",
+      "http://lattes.cnpq.br/6155727022327649"
+    ],
+    "knowsAbout": ["Web Development", "Cybersecurity", "Computer Vision", "Python", "PHP", "Laravel", "Flutter"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__logo" aria-label="Salomão Pena">
+        <span class="mono">&lt;</span>SP<span class="mono">/&gt;</span>
+      </a>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Main">
+        <a href="#about" data-i18n="nav.about">Sobre</a>
+        <a href="#skills" data-i18n="nav.skills">Competências</a>
+        <a href="#projects" data-i18n="nav.projects">Projetos</a>
+        <a href="#research" data-i18n="nav.research">Investigação</a>
+        <a href="#experience" data-i18n="nav.experience">Experiência</a>
+        <a href="#contact" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="icon-btn lang-btn" id="langBtn" type="button" data-i18n-aria="lang.toggle">
+          <span id="langLabel">EN</span>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" data-i18n-aria="theme.toggle">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn nav__toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="navMenu" data-i18n-aria="menu.toggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="mono hero__hello">&lt;hello world /&gt;</p>
+          <p class="hero__greeting" data-i18n="hero.greeting">Olá, eu sou</p>
+          <h1 class="hero__name">Salomão <span class="grad">Pena</span></h1>
+          <p class="hero__role mono"><span class="prompt">$</span> <span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+          <p class="hero__lead" data-i18n="hero.lead"></p>
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary" data-i18n="hero.ctaProjects">Ver projetos</a>
+            <a href="#contact" class="btn btn--ghost" data-i18n="hero.ctaContact">Fale comigo</a>
+          </div>
+          <div class="socials" data-socials></div>
+        </div>
+
+        <div class="hero__photo">
+          <div class="photo-ring">
+            <picture>
+              <source srcset="assets/img/hero.webp" type="image/webp">
+              <img src="assets/img/hero.jpg" alt="Salomão Pena a sorrir" width="800" height="800" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="chip chip--a mono">{ full-stack }</div>
+          <div class="chip chip--b mono">#cybersecurity</div>
+          <div class="chip chip--c"><span class="dot"></span><span data-i18n="hero.location">Uberlândia, Brasil</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="section" id="about">
+      <div class="container about">
+        <div class="about__photo reveal">
+          <picture>
+            <source srcset="assets/img/about.webp" type="image/webp">
+            <img src="assets/img/about.jpg" alt="Salomão Pena de fato, sentado" width="800" height="1000" loading="lazy">
+          </picture>
+        </div>
+        <div class="about__text reveal">
+          <p class="kicker" data-i18n="about.kicker">Sobre mim</p>
+          <h2 class="title" data-i18n="about.title"></h2>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p class="about__open"><span class="mono">→</span> <span data-i18n="about.open"></span></p>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPETÊNCIAS ============ -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker" data-i18n="skills.kicker">Stack</p>
+          <h2 class="title" data-i18n="skills.title">Competências técnicas</h2>
+        </header>
+        <div class="skills" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker" data-i18n="projects.kicker">Portfólio</p>
+          <h2 class="title" data-i18n="projects.title">Projetos em destaque</h2>
+        </header>
+        <div class="filters" id="filters" role="tablist"></div>
+        <div class="projects" id="projectsGrid"></div>
+
+        <div class="gh reveal">
+          <div class="gh__head">
+            <div>
+              <h3 data-i18n="projects.more">Mais no GitHub</h3>
+              <p class="muted" data-i18n="projects.moreSub"></p>
+            </div>
+            <a class="btn btn--ghost btn--sm" href="https://github.com/salomaopena?tab=repositories" target="_blank" rel="noopener" data-i18n="projects.viewAll">Ver todos os repositórios</a>
+          </div>
+          <ul class="gh__list" id="ghList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INVESTIGAÇÃO ============ -->
+    <section class="section section--alt" id="research">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker" data-i18n="research.kicker">Académico</p>
+          <h2 class="title" data-i18n="research.title">Investigação & publicações</h2>
+        </header>
+        <div class="pubs" id="pubsList"></div>
+        <div class="profiles reveal">
+          <span class="muted" data-i18n="research.profiles">Perfis académicos</span>
+          <a class="btn btn--ghost btn--sm" id="orcidLink" href="#" target="_blank" rel="noopener">ORCID</a>
+          <a class="btn btn--ghost btn--sm" id="lattesLink" href="#" target="_blank" rel="noopener">Lattes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIÊNCIA ============ -->
+    <section class="section" id="experience">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker" data-i18n="exp.kicker">Percurso</p>
+          <h2 class="title" data-i18n="exp.title">Experiência</h2>
+        </header>
+        <ol class="timeline" id="timeline"></ol>
+
+        <h3 class="subtitle reveal" data-i18n="edu.title">Formação académica</h3>
+        <div class="edu" id="eduList"></div>
+
+        <h3 class="subtitle reveal" data-i18n="cert.title">Certificações & distinções</h3>
+        <ul class="certs reveal" id="certList"></ul>
+      </div>
+    </section>
+
+    <!-- ============ YOUTUBE ============ -->
+    <section class="section section--alt" id="youtube">
+      <div class="container">
+        <div class="yt reveal">
+          <div class="yt__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>
+          </div>
+          <div class="yt__text">
+            <p class="kicker" data-i18n="yt.kicker">Conteúdo</p>
+            <h2 class="title" data-i18n="yt.title"></h2>
+            <p data-i18n="yt.text"></p>
+          </div>
+          <a class="btn btn--primary" id="ytLink" href="#" target="_blank" rel="noopener" data-i18n="yt.cta">Visitar o canal</a>
+        </div>
+        <div class="yt__videos" id="ytVideos"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact reveal">
+          <p class="kicker" data-i18n="contact.kicker">Contacto</p>
+          <h2 class="title title--lg" data-i18n="contact.title"></h2>
+          <p class="contact__text" data-i18n="contact.text"></p>
+          <div class="contact__actions">
+            <a class="btn btn--primary" id="emailBtn" href="#" hidden data-i18n="contact.email">Enviar email</a>
+            <a class="btn btn--ghost" id="waBtn" href="#" target="_blank" rel="noopener" hidden data-i18n="contact.whatsapp">WhatsApp</a>
+          </div>
+          <div class="socials socials--center" data-socials></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> Salomão Pena</p>
+      <p class="muted" data-i18n="footer.made"></p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
