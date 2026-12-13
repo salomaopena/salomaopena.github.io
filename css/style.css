@@ -1,6 +1,6 @@
 /* =========================================================
    Paleta "Dark Cyber": ciano + magenta sobre azul-noite
-   Direção: poster com foto
+   Direção: foto circular com anel em gradiente
    ========================================================= */
 :root {
   --bg: #0B1120;
@@ -113,14 +113,16 @@ button { font: inherit; color: inherit; }
 .nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-/* ---------- Hero (poster) ---------- */
+/* ---------- Hero ---------- */
 .hero {
   position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   min-height: 100svh; background: var(--bg); overflow: hidden;
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(60% 70% at 78% 40%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
+  background:
+    radial-gradient(600px circle at 78% 42%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    radial-gradient(500px circle at 12% 70%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 60%);
 }
 .hero__text {
   position: relative; z-index: 2; align-self: center;
@@ -140,16 +142,6 @@ button { font: inherit; color: inherit; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 2rem; }
 
 .hero__photo { position: relative; }
-.hero__photo picture, .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero__photo img { object-fit: cover; object-position: 30% 20%; }
-.hero__photo::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background:
-    linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 55%, transparent) 22%, transparent 50%),
-    linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 60%, transparent) 10%, transparent 22%),
-    linear-gradient(0deg, var(--bg) 0%, transparent 22%),
-    linear-gradient(color-mix(in srgb, var(--bg) 18%, transparent), color-mix(in srgb, var(--bg) 18%, transparent));
-}
 .hero__place {
   position: absolute; z-index: 2; right: max(5vw, 16px); bottom: 2rem; margin: 0;
   display: flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 500;
@@ -171,7 +163,12 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Sobre ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.about__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--r) var(--r); }
+.about__photo { position: relative; isolation: isolate; }
+.about__photo::before {
+  content: ""; position: absolute; inset: 18px -18px -18px 18px; z-index: -1;
+  border-radius: var(--r); background: var(--grad); opacity: .8;
+}
+.about__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); box-shadow: 0 24px 48px -12px rgba(0, 0, 0, .45); }
 .about__text h2 { margin-bottom: 1.5rem; }
 .about__text p { color: var(--muted); font-size: 1.06rem; max-width: 62ch; }
 .about__open { color: var(--ink) !important; font-weight: 600; border-left: 3px solid var(--accent); padding-left: 1rem; }
@@ -295,14 +292,9 @@ button { font: inherit; color: inherit; }
   .nav.menu-open { background: var(--bg); }
 
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .hero__photo { order: -1; height: min(62svh, 560px); }
-  .hero__photo::after { background: linear-gradient(0deg, var(--bg) 0%, transparent 35%); }
-  .hero__photo img { object-position: 35% 0%; }
-  .hero__photo { margin-top: var(--nav-h); }
   .hero__text { padding: 0 max(5vw, 16px) 3.5rem; margin: -3rem 0 0; }
-  .hero__place { display: none; }
   .about { grid-template-columns: minmax(0, 1fr); }
-  .about__photo { max-width: 360px; }
+  .about__photo { max-width: 340px; margin: 0 auto 1rem; }
 }
 @media (max-width: 600px) {
   .highlights__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -339,12 +331,6 @@ button { font: inherit; color: inherit; }
   content: ""; position: absolute; z-index: 1; left: 8%; bottom: 12%; width: 420px; height: 420px; pointer-events: none;
   background: radial-gradient(circle, rgba(34, 211, 238, .14), transparent 65%);
 }
-.hero__photo { box-shadow: inset 2px 0 0 0 transparent; }
-.hero__photo picture { z-index: 0; }
-.hero__photo::before {
-  content: ""; position: absolute; left: 0; top: calc(var(--nav-h) + 2rem); bottom: 3rem; width: 3px; z-index: 2; border-radius: 3px;
-  background: var(--grad); box-shadow: var(--glow); opacity: .85;
-}
 
 .kicker { font-family: var(--mono); font-size: .82rem; color: var(--primary); text-transform: uppercase; letter-spacing: .14em; margin-bottom: .75rem; }
 .kicker::before { content: "// "; color: var(--accent); }
@@ -367,7 +353,6 @@ button { font: inherit; color: inherit; }
 }
 @keyframes bob { 50% { transform: translate(-50%, 6px); } }
 
-.about__photo { box-shadow: var(--glow); border: 3px solid transparent; background: var(--grad) border-box; }
 .project--feature { box-shadow: var(--glow); }
 .row__when { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -386,10 +371,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 860px) {
   .nav__menu a { font-size: 1rem; }
   .nav__menu small { position: static; margin-right: .5rem; }
-  .chip--a { top: auto; bottom: 24%; left: auto; right: 5%; }
-  .chip--b { top: 5%; right: 5%; }
   .chip--c { display: none; }
-  .hero__photo::before { display: none; }
   .scroll-hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -397,24 +379,14 @@ button { font: inherit; color: inherit; }
 }
 
 /* =========================================================
-   Hero "ring" (padrão): foto circular com anel em gradiente
-   A variante "poster" continua disponível com ?hero=poster
+   Hero: foto circular com anel em gradiente
    ========================================================= */
-[data-hero="ring"] .poster { display: none; }
-[data-hero="poster"] .ring { display: none; }
-
-[data-hero="ring"] .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
-[data-hero="ring"] .hero::before {
-  background:
-    radial-gradient(600px circle at 78% 42%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
-    radial-gradient(500px circle at 12% 70%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 60%);
-}
-[data-hero="ring"] .hero__photo {
+.hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.hero__photo {
   align-self: center; justify-self: center; width: min(100%, 440px);
   margin: calc(var(--nav-h) + 2rem) max(5vw, 16px) 3rem 0;
   margin-right: max(5vw, 16px, calc((100vw - var(--max)) / 2 + 5vw));
 }
-[data-hero="ring"] .hero__photo::before, [data-hero="ring"] .hero__photo::after { display: none; }
 .ring {
   position: relative; aspect-ratio: 1; border-radius: 50%; padding: 6px;
   background: var(--grad); box-shadow: var(--glow);
@@ -425,24 +397,22 @@ button { font: inherit; color: inherit; }
   border: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent);
   animation: spin 40s linear infinite;
 }
-.hero__photo .ring picture, .hero__photo .ring img { position: static; inset: auto; }
 .ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 6px solid var(--bg); }
 @keyframes spin { to { transform: rotate(360deg); } }
-[data-hero="ring"] .chip--a { top: 6%; left: -10%; }
-[data-hero="ring"] .chip--b { top: 44%; right: -12%; }
-[data-hero="ring"] .chip--c { top: auto; bottom: 14%; left: -6%; }
-[data-hero="ring"] .hero__place { position: static; justify-content: center; width: fit-content; margin: 2rem auto 0; color: var(--ink); background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid var(--line); }
+.chip--a { top: 6%; left: -10%; }
+.chip--b { top: 44%; right: -12%; }
+.chip--c { top: auto; bottom: 14%; left: -6%; }
+.hero__place { position: static; justify-content: center; width: fit-content; margin: 2rem auto 0; color: var(--ink); background: color-mix(in srgb, var(--surface) 80%, transparent); border: 1px solid var(--line); }
 
 @media (max-width: 860px) {
-  [data-hero="ring"] .hero { grid-template-columns: minmax(0, 1fr); }
-  [data-hero="ring"] .hero__photo { order: -1; height: auto; width: min(64%, 280px); margin: calc(var(--nav-h) + 2.5rem) auto 1rem; }
-  [data-hero="ring"] .hero__place { font-size: .8rem; white-space: nowrap; padding: .45rem .85rem; margin-top: 1.5rem; }
-  [data-hero="ring"] .hero__text { margin-top: 0; text-align: center; padding-top: 1rem; }
-  [data-hero="ring"] .hero__lead { margin-inline: auto; }
-  [data-hero="ring"] .hero__cta, [data-hero="ring"] .hero .socials { justify-content: center; }
-  [data-hero="ring"] .hero__place { display: flex; }
-  [data-hero="ring"] .chip--a { top: 4%; left: -8%; bottom: auto; right: auto; }
-  [data-hero="ring"] .chip--b { top: 46%; right: -10%; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero__photo { order: -1; height: auto; width: min(64%, 280px); margin: calc(var(--nav-h) + 2.5rem) auto 1rem; }
+  .hero__place { font-size: .8rem; white-space: nowrap; padding: .45rem .85rem; margin-top: 1.5rem; }
+  .hero__text { margin-top: 0; text-align: center; padding-top: 1rem; }
+  .hero__lead { margin-inline: auto; }
+  .hero__cta, .hero .socials { justify-content: center; }
+  .chip--a { top: 4%; left: -8%; bottom: auto; right: auto; }
+  .chip--b { top: 46%; right: -10%; }
 }
 
 /* =========================================================

@@ -30,8 +30,6 @@
       var l = localStorage.getItem("lang") ||
         ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
       document.documentElement.lang = l;
-      var h = new URLSearchParams(location.search).get("hero");
-      document.documentElement.setAttribute("data-hero", h === "poster" ? "poster" : "ring");
     })();
   </script>
 
@@ -82,7 +80,7 @@
   </header>
 
   <main id="main">
-    <!-- HERO: poster com foto -->
+    <!-- HERO: foto circular -->
     <section class="hero" id="top">
       <div class="grid-bg" aria-hidden="true"></div>
       <div class="hero__text">
@@ -98,17 +96,13 @@
         <div class="socials" data-socials></div>
       </div>
       <div class="hero__photo">
-        <picture class="poster">
-          <source srcset="assets/img/portrait.webp" type="image/webp">
-          <img src="assets/img/portrait.jpg" alt="Salomão Pena de fato, a sorrir, iluminado por uma luz magenta" width="1100" height="1363" loading="lazy">
-        </picture>
         <div class="ring">
           <picture>
             <source srcset="assets/img/headshot.webp" type="image/webp">
             <img src="assets/img/headshot.jpg" alt="Salomão Pena a sorrir" width="800" height="800" fetchpriority="high">
           </picture>
         </div>
-        <p class="hero__place"><span class="dot"></span><span data-i18n="hero.location">Uberlândia, Brasil · Lubango, Angola</span></p>
+        <p class="hero__place"><span class="dot"></span><span data-i18n="hero.location">Uberlândia, Brasil</span></p>
         <div class="chip chip--a mono" aria-hidden="true">{ full-stack }</div>
         <div class="chip chip--b mono" aria-hidden="true">#cybersecurity</div>
         <div class="chip chip--c mono" aria-hidden="true">AI · IDS</div>
@@ -124,10 +118,12 @@
     <!-- SOBRE -->
     <section class="band" id="about">
       <div class="wrap about">
-        <picture>
-          <source srcset="assets/img/about.webp" type="image/webp">
-          <img class="about__photo reveal" src="assets/img/about.jpg" alt="Salomão Pena de fato, sentado, a sorrir" width="800" height="1000" loading="lazy">
-        </picture>
+        <div class="about__photo reveal">
+          <picture>
+            <source srcset="assets/img/about.webp" type="image/webp">
+            <img src="assets/img/about.jpg" alt="Salomão Pena de fato, sentado, a sorrir" width="800" height="1000" loading="lazy">
+          </picture>
+        </div>
         <div class="about__text reveal">
           <p class="kicker" data-i18n="about.kicker">Sobre mim</p>
           <h2 data-i18n="about.title"></h2>

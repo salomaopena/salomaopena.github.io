@@ -38,7 +38,7 @@ const I18N = {
       "Desenvolvo aplicações web seguras e escaláveis, investigo IA aplicada à cibersegurança e ensino tecnologia a mais de mil alunos.",
     "hero.ctaProjects": "Ver projetos",
     "hero.ctaContact": "Fale comigo",
-    "hero.location": "Uberlândia, Brasil · Lubango, Angola",
+    "hero.location": "Uberlândia, Brasil",
     "about.kicker": "Sobre mim",
     "about.title": "Transformar conhecimento técnico em impacto real",
     "about.p1":
@@ -93,7 +93,7 @@ const I18N = {
       "I build secure, scalable web applications, research AI for cybersecurity, and teach technology to more than a thousand students.",
     "hero.ctaProjects": "View projects",
     "hero.ctaContact": "Get in touch",
-    "hero.location": "Uberlândia, Brazil · Lubango, Angola",
+    "hero.location": "Uberlândia, Brazil",
     "about.kicker": "About me",
     "about.title": "Turning technical knowledge into real-world impact",
     "about.p1":
